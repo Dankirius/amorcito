@@ -19,7 +19,6 @@
             justify-content: center;
             font-family: 'Segoe UI', system-ui, 'Helvetica Neue', sans-serif;
             background: #0b0710;
-            /* Fondo de galaxia con estrellas y nebulosas */
             background-image: 
                 radial-gradient(ellipse at 20% 50%, rgba(72, 0, 112, 0.6) 0%, transparent 60%),
                 radial-gradient(ellipse at 80% 20%, rgba(0, 30, 80, 0.7) 0%, transparent 50%),
@@ -36,7 +35,6 @@
             100% { background-position: 10% 5%, -5% 10%, 5% -5%, 10% 10%; }
         }
 
-        /* Contenedor principal: vidrio espacial */
         .galaxy-container {
             max-width: 850px;
             width: 100%;
@@ -58,7 +56,6 @@
             box-shadow: 0 25px 70px rgba(80, 0, 200, 0.6), 0 0 0 1px rgba(200, 150, 255, 0.3) inset;
         }
 
-        /* Título y texto */
         h1 {
             font-size: 2.8rem;
             font-weight: 300;
@@ -82,7 +79,6 @@
             font-weight: 300;
         }
 
-        /* Contenedor del iframe */
         .video-wrapper {
             background: rgba(0, 0, 0, 0.5);
             border-radius: 2.2rem;
@@ -94,23 +90,23 @@
             overflow: hidden;
         }
 
-        .video-wrapper iframe {
+        .video-wrapper video {
             width: 100%;
-            height: 450px;
+            height: auto;
             display: block;
             border-radius: 1.8rem;
-            border: none;
             background: #03010a;
+            border: 1px solid rgba(200, 170, 255, 0.2);
             transition: filter 0.5s ease;
+            max-height: 500px;
+            object-fit: contain;
         }
 
-        /* Estado bloqueado (difuminado y sin interacción) */
-        .video-wrapper.bloqueado iframe {
+        .video-wrapper.bloqueado video {
             filter: blur(16px) brightness(0.4);
             pointer-events: none;
         }
 
-        /* Sobreposición de candado cuando está bloqueado */
         .video-wrapper.bloqueado::after {
             content: "🔒";
             position: absolute;
@@ -130,7 +126,6 @@
             50% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
         }
 
-        /* Controles de acceso */
         .acceso-container {
             display: flex;
             flex-wrap: wrap;
@@ -241,13 +236,6 @@
             border-color: rgba(100, 255, 150, 0.2);
         }
 
-        .mensaje-error.ayuda {
-            color: #ffcc88;
-            text-shadow: 0 0 12px #ff8800;
-            border-color: rgba(255, 200, 100, 0.2);
-        }
-
-        /* pie galáctico */
         .pie-estelar {
             margin-top: 2rem;
             font-size: 0.8rem;
@@ -268,7 +256,6 @@
             50% { opacity: 1; text-shadow: 0 0 20px #a06eff; }
         }
 
-        /* responsive */
         @media (max-width: 550px) {
             .galaxy-container {
                 padding: 1.5rem 1rem 2rem;
@@ -291,8 +278,8 @@
                 width: 100%;
                 justify-content: center;
             }
-            .video-wrapper iframe {
-                height: 220px;
+            .video-wrapper video {
+                max-height: 250px;
             }
         }
     </style>
@@ -303,17 +290,13 @@
     <h1>✦ NEBULA ✦</h1>
     <div class="subtitulo">▸ mensaje desde el centro galáctico ◂</div>
 
-    <!-- contenedor del iframe con estado bloqueado -->
     <div class="video-wrapper bloqueado" id="videoWrapper">
-        <iframe id="videoIframe" 
-                src="https://www.youtube.com/embed/wt4OvajE75I?rel=0"
-                title="Video secreto"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowfullscreen>
-        </iframe>
+        <video id="videoGalactico" controls preload="metadata">
+            <source src="" type="video/mp4">
+            Tu navegador no soporta video HTML5.
+        </video>
     </div>
 
-    <!-- panel de acceso -->
     <div class="acceso-container">
         <label for="claveGalaxia">
             <i>🔑</i> CÓDIGO ESTELAR
@@ -322,7 +305,6 @@
         <button class="btn-galactico" id="btnDesbloquear">✦ DESBLOQUEAR</button>
     </div>
 
-    <!-- mensaje dinámico -->
     <div id="mensajeEstado" class="mensaje-error">⚠️ ingresa la clave para acceder al video</div>
 
     <div class="pie-estelar">
@@ -332,78 +314,65 @@
 
 <script>
     (function() {
-        // ---- Elementos ----
         const videoWrapper = document.getElementById('videoWrapper');
-        const iframe = document.getElementById('videoIframe');
+        const video = document.getElementById('videoGalactico');
+        const source = video.querySelector('source');
         const inputClave = document.getElementById('claveGalaxia');
         const btnDesbloquear = document.getElementById('btnDesbloquear');
         const mensajeEl = document.getElementById('mensajeEstado');
 
-        // ---- Constantes ----
         const CLAVE_CORRECTA = '07082025';
-        const VIDEO_ID = 'wt4OvajE75I';
+        // Usamos el enlace de Dropbox con dl=1 para intentar reproducción directa
+        const VIDEO_URL = 'https://www.dropbox.com/scl/fi/w7uh7swddsbpc2he48huj/video.mp4?rlkey=nam5wmrlt17xonafopyb7f3hc&st=xb8o5l45&dl=1';
 
-        // ---- Estado ----
         let desbloqueado = false;
 
-        // ---- Funciones ----
-        function mostrarMensaje(texto, tipo = 'error') {
+        function mostrarMensaje(texto, esExito = false) {
             mensajeEl.textContent = texto;
-            mensajeEl.classList.remove('ok', 'error', 'ayuda');
-            if (tipo === 'ok') {
+            mensajeEl.classList.remove('ok', 'error');
+            if (esExito) {
                 mensajeEl.classList.add('ok');
-            } else if (tipo === 'ayuda') {
-                mensajeEl.classList.add('ayuda');
             } else {
                 mensajeEl.classList.add('error');
             }
         }
 
-        function cargarIframe() {
-            // Recargar el iframe de forma limpia
-            const src = `https://www.youtube.com/embed/${VIDEO_ID}?rel=0`;
-            iframe.src = '';
-            setTimeout(() => {
-                iframe.src = src;
-            }, 250);
-        }
-
         function desbloquearVideo() {
             if (desbloqueado) {
-                mostrarMensaje('🌀 El video ya está desbloqueado', 'ok');
+                mostrarMensaje('🌀 El video ya está desbloqueado', true);
                 return;
             }
 
             const claveIngresada = inputClave.value.trim();
 
             if (claveIngresada === CLAVE_CORRECTA) {
-                // Éxito: quitar clase bloqueo
+                // Asignar la URL del video
+                source.setAttribute('src', VIDEO_URL);
+                video.load();
+
                 videoWrapper.classList.remove('bloqueado');
                 desbloqueado = true;
-                mostrarMensaje('✨ Acceso concedido · bienvenido al núcleo ✨', 'ok');
+                mostrarMensaje('✨ Acceso concedido · bienvenido al núcleo ✨', true);
                 inputClave.value = '';
 
-                // Efecto visual de desbloqueo
+                // Efecto visual
                 videoWrapper.style.transition = 'box-shadow 0.5s';
                 videoWrapper.style.boxShadow = '0 0 40px rgba(150, 100, 255, 0.6), 0 0 80px rgba(80, 40, 200, 0.4)';
                 setTimeout(() => {
                     videoWrapper.style.boxShadow = '';
                 }, 1200);
 
-                // Recargar el iframe para que el video se reproduzca correctamente
-                cargarIframe();
-
-                // Mensaje de ayuda si el video no se carga
+                // Intentar reproducir automáticamente
                 setTimeout(() => {
-                    mostrarMensaje('▶️ Si el video no aparece, recarga la página o prueba con otro navegador', 'ayuda');
-                }, 4000);
+                    video.play().catch(() => {
+                        mostrarMensaje('▶️ Presiona play para ver el video', true);
+                    });
+                }, 300);
 
             } else {
-                // Clave incorrecta
-                mostrarMensaje('❌ Clave incorrecta · acceso denegado', 'error');
+                mostrarMensaje('❌ Clave incorrecta · acceso denegado', false);
                 inputClave.value = '';
                 inputClave.focus();
-                // Efecto de sacudida
                 inputClave.style.transition = 'transform 0.1s';
                 inputClave.style.transform = 'translateX(-6px)';
                 setTimeout(() => inputClave.style.transform = 'translateX(6px)', 50);
@@ -417,7 +386,6 @@
             }
         }
 
-        // ---- Eventos ----
         btnDesbloquear.addEventListener('click', function(e) {
             e.preventDefault();
             desbloquearVideo();
@@ -430,29 +398,34 @@
             }
         });
 
-        // Si el usuario intenta interactuar con el iframe bloqueado, mostrar mensaje
-        videoWrapper.addEventListener('click', function() {
+        video.addEventListener('click', function() {
             if (!desbloqueado) {
-                mostrarMensaje('🔒 Video bloqueado · introduce la clave', 'error');
+                mostrarMensaje('🔒 Video bloqueado · introduce la clave', false);
                 inputClave.focus();
             }
         });
 
-        // Detectar error de carga del iframe
-        iframe.addEventListener('error', function() {
+        video.addEventListener('play', function(e) {
+            if (!desbloqueado) {
+                e.preventDefault();
+                video.pause();
+                mostrarMensaje('⛔ Debes desbloquear el video primero', false);
+                inputClave.focus();
+            }
+        }, { passive: false });
+
+        video.addEventListener('error', function(e) {
             if (desbloqueado) {
-                mostrarMensaje('⚠️ Error al cargar el video. Intenta recargar la página.', 'ayuda');
+                console.error('Error al cargar el video:', e);
+                mostrarMensaje('⚠️ Error al cargar el video. Verifica que el archivo sea accesible.', false);
             }
         });
 
-        // ---- Inicialización ----
         function init() {
-            // Asegurar que el video comienza bloqueado
             videoWrapper.classList.add('bloqueado');
             desbloqueado = false;
-            mostrarMensaje('🔒 ingresa la clave para acceder al video', 'error');
-            // Cargar el iframe inicialmente
-            cargarIframe();
+            mostrarMensaje('🔒 ingresa la clave para acceder al video', false);
+            source.setAttribute('src', '');
         }
 
         init();
