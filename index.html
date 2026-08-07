@@ -38,7 +38,7 @@
 
         /* Contenedor principal: vidrio espacial */
         .galaxy-container {
-            max-width: 800px;
+            max-width: 850px;
             width: 100%;
             background: rgba(10, 6, 25, 0.55);
             backdrop-filter: blur(12px) saturate(180%);
@@ -82,7 +82,7 @@
             font-weight: 300;
         }
 
-        /* Caja de video */
+        /* Contenedor del iframe */
         .video-wrapper {
             background: rgba(0, 0, 0, 0.5);
             border-radius: 2.2rem;
@@ -90,23 +90,44 @@
             box-shadow: 0 8px 30px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(150, 100, 255, 0.3) inset;
             margin: 1.2rem 0 2rem;
             transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
         }
 
-        video {
+        .video-wrapper iframe {
             width: 100%;
-            height: auto;
+            height: 450px;
             display: block;
             border-radius: 1.8rem;
+            border: none;
             background: #03010a;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
-            border: 1px solid rgba(200, 170, 255, 0.2);
-            transition: filter 0.3s;
+            transition: filter 0.5s ease;
         }
 
-        /* Estado bloqueado (difuminado) */
-        .video-wrapper.bloqueado video {
-            filter: blur(12px) brightness(0.5);
+        /* Estado bloqueado (difuminado y sin interacción) */
+        .video-wrapper.bloqueado iframe {
+            filter: blur(16px) brightness(0.4);
             pointer-events: none;
+        }
+
+        /* Sobreposición de candado cuando está bloqueado */
+        .video-wrapper.bloqueado::after {
+            content: "🔒";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 4.5rem;
+            color: rgba(255, 255, 255, 0.7);
+            text-shadow: 0 0 40px #7f4aff, 0 0 80px #3f0f9f;
+            pointer-events: none;
+            z-index: 10;
+            animation: latido 2s infinite ease-in-out;
+        }
+
+        @keyframes latido {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.8; }
+            50% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
         }
 
         /* Controles de acceso */
@@ -220,6 +241,12 @@
             border-color: rgba(100, 255, 150, 0.2);
         }
 
+        .mensaje-error.ayuda {
+            color: #ffcc88;
+            text-shadow: 0 0 12px #ff8800;
+            border-color: rgba(255, 200, 100, 0.2);
+        }
+
         /* pie galáctico */
         .pie-estelar {
             margin-top: 2rem;
@@ -264,6 +291,9 @@
                 width: 100%;
                 justify-content: center;
             }
+            .video-wrapper iframe {
+                height: 220px;
+            }
         }
     </style>
 </head>
@@ -273,12 +303,14 @@
     <h1>✦ NEBULA ✦</h1>
     <div class="subtitulo">▸ mensaje desde el centro galáctico ◂</div>
 
-    <!-- contenedor video con estado bloqueado por defecto -->
+    <!-- contenedor del iframe con estado bloqueado -->
     <div class="video-wrapper bloqueado" id="videoWrapper">
-        <video id="videoGalactico" preload="metadata" controls>
-            <source src="video" type="video/mp4">
-            Tu navegador no soporta video HTML5, pero la galaxia te observa.
-        </video>
+        <iframe id="videoIframe" 
+                src="https://www.youtube.com/embed/wt4OvajE75I?rel=0"
+                title="Video secreto"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+        </iframe>
     </div>
 
     <!-- panel de acceso -->
@@ -302,32 +334,43 @@
     (function() {
         // ---- Elementos ----
         const videoWrapper = document.getElementById('videoWrapper');
-        const video = document.getElementById('videoGalactico');
+        const iframe = document.getElementById('videoIframe');
         const inputClave = document.getElementById('claveGalaxia');
         const btnDesbloquear = document.getElementById('btnDesbloquear');
         const mensajeEl = document.getElementById('mensajeEstado');
 
-        // ---- Constante secreta ----
+        // ---- Constantes ----
         const CLAVE_CORRECTA = '07082025';
+        const VIDEO_ID = 'wt4OvajE75I';
 
         // ---- Estado ----
         let desbloqueado = false;
 
         // ---- Funciones ----
-        function mostrarMensaje(texto, esExito = false) {
+        function mostrarMensaje(texto, tipo = 'error') {
             mensajeEl.textContent = texto;
-            mensajeEl.classList.remove('ok', 'error');
-            if (esExito) {
+            mensajeEl.classList.remove('ok', 'error', 'ayuda');
+            if (tipo === 'ok') {
                 mensajeEl.classList.add('ok');
+            } else if (tipo === 'ayuda') {
+                mensajeEl.classList.add('ayuda');
             } else {
                 mensajeEl.classList.add('error');
             }
-            // si es éxito, además cambiamos estilo
+        }
+
+        function cargarIframe() {
+            // Recargar el iframe de forma limpia
+            const src = `https://www.youtube.com/embed/${VIDEO_ID}?rel=0`;
+            iframe.src = '';
+            setTimeout(() => {
+                iframe.src = src;
+            }, 250);
         }
 
         function desbloquearVideo() {
             if (desbloqueado) {
-                mostrarMensaje('🌀 El video ya está desbloqueado', true);
+                mostrarMensaje('🌀 El video ya está desbloqueado', 'ok');
                 return;
             }
 
@@ -336,145 +379,82 @@
             if (claveIngresada === CLAVE_CORRECTA) {
                 // Éxito: quitar clase bloqueo
                 videoWrapper.classList.remove('bloqueado');
-                // Quitar filtro y permitir controles (el filtro estaba en .bloqueado video)
-                // Forzar que los controles funcionen (solo quitamos el blur)
                 desbloqueado = true;
-                mostrarMensaje('✨ Acceso concedido · bienvenido al núcleo ✨', true);
-                // Limpiar input (seguridad)
+                mostrarMensaje('✨ Acceso concedido · bienvenido al núcleo ✨', 'ok');
                 inputClave.value = '';
-                // opcional: si el video no tiene src definido, lo asignamos (pero debe existir "video" en misma ruta)
-                // en caso de que el source esté vacío o no se cargue, intentamos forzar
-                if (!video.querySelector('source')?.getAttribute('src') || video.querySelector('source')?.getAttribute('src') === '') {
-                    // si no hay source o está vacío, lo asignamos (por si el usuario solo puso "video" sin extensión)
-                    const source = video.querySelector('source');
-                    if (source) {
-                        // si el source está vacío, le ponemos "video" (y asumimos .mp4)
-                        if (!source.getAttribute('src') || source.getAttribute('src') === '') {
-                            source.setAttribute('src', 'video');
-                            video.load();
-                        }
-                    } else {
-                        // si no hay source, lo creamos
-                        const newSource = document.createElement('source');
-                        newSource.setAttribute('src', 'video');
-                        newSource.setAttribute('type', 'video/mp4');
-                        video.appendChild(newSource);
-                        video.load();
-                    }
-                }
-                // Pequeño efecto visual adicional
+
+                // Efecto visual de desbloqueo
                 videoWrapper.style.transition = 'box-shadow 0.5s';
                 videoWrapper.style.boxShadow = '0 0 40px rgba(150, 100, 255, 0.6), 0 0 80px rgba(80, 40, 200, 0.4)';
                 setTimeout(() => {
                     videoWrapper.style.boxShadow = '';
                 }, 1200);
 
-                // Reproducir automáticamente (si es posible)
-                video.play().catch(() => {
-                    // silenciamos error de autoplay, el usuario puede dar play manual
-                });
+                // Recargar el iframe para que el video se reproduzca correctamente
+                cargarIframe();
+
+                // Mensaje de ayuda si el video no se carga
+                setTimeout(() => {
+                    mostrarMensaje('▶️ Si el video no aparece, recarga la página o prueba con otro navegador', 'ayuda');
+                }, 4000);
 
             } else {
                 // Clave incorrecta
-                mostrarMensaje('❌ Clave incorrecta · acceso denegado', false);
+                mostrarMensaje('❌ Clave incorrecta · acceso denegado', 'error');
                 inputClave.value = '';
                 inputClave.focus();
-                // sacudir input (efecto sutil)
+                // Efecto de sacudida
                 inputClave.style.transition = 'transform 0.1s';
                 inputClave.style.transform = 'translateX(-6px)';
                 setTimeout(() => inputClave.style.transform = 'translateX(6px)', 50);
                 setTimeout(() => inputClave.style.transform = 'translateX(-3px)', 100);
                 setTimeout(() => inputClave.style.transform = 'translateX(3px)', 150);
                 setTimeout(() => inputClave.style.transform = 'translateX(0)', 200);
-                // Si estaba desbloqueado y se mete clave incorrecta, NO se bloquea (pero no pasa nada)
-                // Si estaba bloqueado y mete mal, sigue bloqueado.
+
                 if (!desbloqueado) {
                     videoWrapper.classList.add('bloqueado');
                 }
             }
         }
 
-        // ---- Asignar el source del video si no existe ----
-        function asegurarSourceVideo() {
-            const source = video.querySelector('source');
-            if (!source) {
-                const newSource = document.createElement('source');
-                newSource.setAttribute('src', 'video');
-                newSource.setAttribute('type', 'video/mp4');
-                video.appendChild(newSource);
-                video.load();
-            } else {
-                // si tiene src pero está vacío o es "video" pero con ruta relativa, lo dejamos
-                // si está vacío, asignamos "video"
-                if (!source.getAttribute('src') || source.getAttribute('src') === '') {
-                    source.setAttribute('src', 'video');
-                    video.load();
-                }
+        // ---- Eventos ----
+        btnDesbloquear.addEventListener('click', function(e) {
+            e.preventDefault();
+            desbloquearVideo();
+        });
+
+        inputClave.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                desbloquearVideo();
             }
-        }
+        });
+
+        // Si el usuario intenta interactuar con el iframe bloqueado, mostrar mensaje
+        videoWrapper.addEventListener('click', function() {
+            if (!desbloqueado) {
+                mostrarMensaje('🔒 Video bloqueado · introduce la clave', 'error');
+                inputClave.focus();
+            }
+        });
+
+        // Detectar error de carga del iframe
+        iframe.addEventListener('error', function() {
+            if (desbloqueado) {
+                mostrarMensaje('⚠️ Error al cargar el video. Intenta recargar la página.', 'ayuda');
+            }
+        });
 
         // ---- Inicialización ----
         function init() {
-            asegurarSourceVideo();
-            // Por defecto, bloqueado
+            // Asegurar que el video comienza bloqueado
             videoWrapper.classList.add('bloqueado');
             desbloqueado = false;
-            mostrarMensaje('🔒 ingresa la clave para acceder al video', false);
-            // Evento click botón
-            btnDesbloquear.addEventListener('click', function(e) {
-                e.preventDefault();
-                desbloquearVideo();
-            });
-
-            // Enter en input
-            inputClave.addEventListener('keydown', function(e) {
-                if (e.key === 'Enter') {
-                    e.preventDefault();
-                    desbloquearVideo();
-                }
-            });
-
-            // si el video se carga y está bloqueado, mantener blur
-            // si por algun motivo se recarga y estaba desbloqueado, lo dejamos
-            // pero al inicio está bloqueado.
-            // También si el usuario hace clic en el video mientras está bloqueado, mostramos mensaje
-            video.addEventListener('click', function() {
-                if (!desbloqueado) {
-                    mostrarMensaje('🔒 Video bloqueado · introduce la clave', false);
-                    inputClave.focus();
-                }
-            });
-
-            // Si el usuario intenta reproducir con controles nativos y está bloqueado,
-            // interceptamos el play (solo para evitar que se reproduzca sin blur)
-            video.addEventListener('play', function(e) {
-                if (!desbloqueado) {
-                    e.preventDefault();
-                    video.pause();
-                    mostrarMensaje('⛔ Debes desbloquear el video primero', false);
-                    inputClave.focus();
-                }
-            }, { passive: false });
-
-            // Si el usuario usa los controles para saltar, también lo prevenimos
-            video.addEventListener('seeking', function(e) {
-                if (!desbloqueado) {
-                    e.preventDefault();
-                    // volvemos al inicio (opcional)
-                    video.currentTime = 0;
-                    mostrarMensaje('🔒 Bloqueado · ingresa la clave', false);
-                }
-            }, { passive: false });
-
-            // Mensaje si la clave es correcta pero el video no se encuentra
-            video.addEventListener('error', function() {
-                if (desbloqueado) {
-                    mostrarMensaje('⚠️ Video no encontrado · asegura que el archivo "video" esté en la misma carpeta', false);
-                }
-            });
+            mostrarMensaje('🔒 ingresa la clave para acceder al video', 'error');
+            // Cargar el iframe inicialmente
+            cargarIframe();
         }
 
-        // Iniciar
         init();
     })();
 </script>
