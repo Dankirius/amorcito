@@ -1,9 +1,10 @@
-<!DOCTYPE html>
+
+   <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🌀 Portal Galáctico · Video Secreto</title>
+    <title>💫 Portal Galáctico · Mensaje del Corazón</title>
     <style>
         /* Reset y base galáctica */
         * {
@@ -60,8 +61,8 @@
             font-size: 2.8rem;
             font-weight: 300;
             letter-spacing: 6px;
-            color: #d9caff;
-            text-shadow: 0 0 15px #a06eff, 0 0 40px #5f2aff, 0 0 80px #3f0f9f;
+            color: #ffd9e6;
+            text-shadow: 0 0 20px #ff6b9d, 0 0 50px #ff2d78, 0 0 80px #a020f0;
             margin-bottom: 0.25rem;
             font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
             text-transform: uppercase;
@@ -69,21 +70,22 @@
         }
 
         .subtitulo {
-            color: #b8a6e0;
-            font-size: 1rem;
-            letter-spacing: 3px;
-            opacity: 0.8;
-            border-bottom: 1px dashed rgba(200, 170, 255, 0.2);
+            color: #f0b8d0;
+            font-size: 1.1rem;
+            letter-spacing: 4px;
+            opacity: 0.9;
+            border-bottom: 1px dashed rgba(255, 150, 200, 0.3);
             padding-bottom: 1rem;
             margin-bottom: 1.8rem;
             font-weight: 300;
+            font-style: italic;
         }
 
         .video-wrapper {
             background: rgba(0, 0, 0, 0.5);
             border-radius: 2.2rem;
             padding: 0.8rem;
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(150, 100, 255, 0.3) inset;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 150, 200, 0.3) inset;
             margin: 1.2rem 0 2rem;
             transition: all 0.3s;
             position: relative;
@@ -96,7 +98,7 @@
             display: block;
             border-radius: 1.8rem;
             background: #03010a;
-            border: 1px solid rgba(200, 170, 255, 0.2);
+            border: 1px solid rgba(255, 150, 200, 0.2);
             transition: filter 0.5s ease;
             max-height: 500px;
             object-fit: contain;
@@ -108,22 +110,22 @@
         }
 
         .video-wrapper.bloqueado::after {
-            content: "🔒";
+            content: "💖";
             position: absolute;
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            font-size: 4.5rem;
-            color: rgba(255, 255, 255, 0.7);
-            text-shadow: 0 0 40px #7f4aff, 0 0 80px #3f0f9f;
+            font-size: 5rem;
+            color: rgba(255, 200, 220, 0.8);
+            text-shadow: 0 0 50px #ff2d78, 0 0 100px #a020f0;
             pointer-events: none;
             z-index: 10;
-            animation: latido 2s infinite ease-in-out;
+            animation: latido 1.5s infinite ease-in-out;
         }
 
         @keyframes latido {
             0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.8; }
-            50% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
+            50% { transform: translate(-50%, -50%) scale(1.15); opacity: 1; }
         }
 
         .acceso-container {
@@ -138,57 +140,57 @@
             border-radius: 4rem;
             padding: 1rem 2rem;
             margin: 1.5rem 0 0.8rem;
-            border: 1px solid rgba(200, 170, 255, 0.15);
+            border: 1px solid rgba(255, 150, 200, 0.15);
         }
 
         .acceso-container label {
-            color: #d2c0f5;
+            color: #f0c8e0;
             font-weight: 300;
-            letter-spacing: 1.5px;
+            letter-spacing: 2px;
             font-size: 1.1rem;
             display: flex;
             align-items: center;
-            gap: 0.5rem;
+            gap: 0.6rem;
         }
 
         .acceso-container label i {
             font-style: normal;
-            filter: drop-shadow(0 0 8px #9f7aff);
+            filter: drop-shadow(0 0 10px #ff6b9d);
         }
 
         .acceso-container input {
             background: rgba(10, 6, 30, 0.7);
-            border: 1px solid rgba(180, 140, 255, 0.4);
+            border: 1px solid rgba(255, 150, 200, 0.4);
             padding: 0.65rem 1.2rem;
             border-radius: 3rem;
-            color: #f0eaff;
+            color: #ffe0f0;
             font-size: 1rem;
-            width: 180px;
+            width: 200px;
             transition: 0.3s;
             outline: none;
-            letter-spacing: 2px;
+            letter-spacing: 3px;
             text-align: center;
             font-weight: 400;
-            box-shadow: 0 0 15px rgba(100, 40, 200, 0.2);
+            box-shadow: 0 0 20px rgba(255, 45, 120, 0.15);
         }
 
         .acceso-container input:focus {
-            border-color: #b48aff;
-            box-shadow: 0 0 25px #6f3aff, 0 0 0 2px rgba(180, 130, 255, 0.3);
+            border-color: #ff6b9d;
+            box-shadow: 0 0 30px #ff2d78, 0 0 0 2px rgba(255, 100, 150, 0.3);
             background: rgba(20, 10, 40, 0.8);
         }
 
         .acceso-container input::placeholder {
-            color: #7a6b9e;
+            color: #a07090;
             font-weight: 300;
             letter-spacing: 2px;
         }
 
         .btn-galactico {
-            background: rgba(70, 30, 140, 0.6);
+            background: rgba(200, 50, 120, 0.5);
             backdrop-filter: blur(4px);
-            border: 1px solid rgba(200, 170, 255, 0.3);
-            color: #f2eaff;
+            border: 1px solid rgba(255, 150, 200, 0.3);
+            color: #ffe0f0;
             padding: 0.65rem 1.8rem;
             border-radius: 3rem;
             font-size: 1.1rem;
@@ -196,7 +198,7 @@
             letter-spacing: 2px;
             cursor: pointer;
             transition: all 0.25s;
-            box-shadow: 0 0 20px rgba(90, 30, 200, 0.2);
+            box-shadow: 0 0 25px rgba(255, 45, 120, 0.2);
             text-transform: uppercase;
             display: inline-flex;
             align-items: center;
@@ -204,9 +206,9 @@
         }
 
         .btn-galactico:hover {
-            background: rgba(110, 60, 200, 0.7);
-            border-color: #b48aff;
-            box-shadow: 0 0 30px #7f4aff, 0 0 60px #4f1fbf;
+            background: rgba(220, 70, 150, 0.7);
+            border-color: #ff6b9d;
+            box-shadow: 0 0 40px #ff2d78, 0 0 80px #a020f0;
             transform: scale(1.02);
             color: white;
         }
@@ -217,32 +219,34 @@
 
         .mensaje-error {
             min-height: 2.4rem;
-            color: #ffb0c0;
+            color: #ffb0c8;
             font-size: 0.95rem;
             letter-spacing: 1px;
             margin-top: 0.4rem;
-            text-shadow: 0 0 12px #ff4080;
+            text-shadow: 0 0 15px #ff4080;
             background: rgba(40, 0, 20, 0.3);
             backdrop-filter: blur(4px);
             border-radius: 3rem;
-            padding: 0.3rem 1.5rem;
+            padding: 0.5rem 1.8rem;
             display: inline-block;
             border: 1px solid rgba(255, 100, 150, 0.15);
+            font-style: italic;
         }
 
         .mensaje-error.ok {
-            color: #b0ffc0;
-            text-shadow: 0 0 12px #40ff80;
-            border-color: rgba(100, 255, 150, 0.2);
+            color: #ffc0d0;
+            text-shadow: 0 0 20px #ff6b9d;
+            border-color: rgba(255, 100, 150, 0.3);
+            background: rgba(80, 20, 60, 0.3);
         }
 
         .pie-estelar {
             margin-top: 2rem;
-            font-size: 0.8rem;
-            color: #6b5b8a;
-            letter-spacing: 3px;
-            opacity: 0.6;
-            border-top: 1px solid rgba(200, 170, 255, 0.05);
+            font-size: 0.85rem;
+            color: #906080;
+            letter-spacing: 4px;
+            opacity: 0.7;
+            border-top: 1px solid rgba(255, 150, 200, 0.08);
             padding-top: 1.2rem;
         }
 
@@ -251,9 +255,15 @@
             animation: parpadeo 3s infinite;
         }
 
+        .pie-estelar .corazoncito {
+            color: #ff4d80;
+            animation: latido 1.5s infinite ease-in-out;
+            display: inline-block;
+        }
+
         @keyframes parpadeo {
             0%, 100% { opacity: 0.4; }
-            50% { opacity: 1; text-shadow: 0 0 20px #a06eff; }
+            50% { opacity: 1; text-shadow: 0 0 25px #ff6b9d; }
         }
 
         @media (max-width: 550px) {
@@ -287,28 +297,28 @@
 <body>
 
 <div class="galaxy-container">
-    <h1>✦ NEBULA ✦</h1>
-    <div class="subtitulo">▸ mensaje desde el centro galáctico ◂</div>
+    <h1>✦ CORAZÓN DE ESTRELLAS ✦</h1>
+    <div class="subtitulo">▸ mensaje directo de la galaxia de mi corazón ◂</div>
 
     <div class="video-wrapper bloqueado" id="videoWrapper">
         <video id="videoGalactico" controls preload="metadata">
             <source src="" type="video/mp4">
-            Tu navegador no soporta video HTML5.
+            Tu navegador no puede ver este mensaje de amor 💔
         </video>
     </div>
 
     <div class="acceso-container">
         <label for="claveGalaxia">
-            <i>🔑</i> CÓDIGO ESTELAR
+            <i>💫</i> CÓDIGO ESTELAR DEL CORAZÓN
         </label>
         <input type="password" id="claveGalaxia" placeholder="· · · · · · · ·" maxlength="20" autocomplete="off">
-        <button class="btn-galactico" id="btnDesbloquear">✦ DESBLOQUEAR</button>
+        <button class="btn-galactico" id="btnDesbloquear">✦ ABRIR MI CORAZÓN</button>
     </div>
 
-    <div id="mensajeEstado" class="mensaje-error">⚠️ ingresa la clave para acceder al video</div>
+    <div id="mensajeEstado" class="mensaje-error">💕 ingresa la clave para ver mi mensaje de amor</div>
 
     <div class="pie-estelar">
-        <span>✧ 07082025 ✧</span>  •  portal interdimensional
+        <span class="corazoncito">❤️</span>  <span>✧ Te amo ✧</span>  <span class="corazoncito">❤️</span>  •  para ti, con todo mi amor
     </div>
 </div>
 
@@ -322,7 +332,6 @@
         const mensajeEl = document.getElementById('mensajeEstado');
 
         const CLAVE_CORRECTA = '07082025';
-        // Usamos el enlace de Dropbox con dl=1 para intentar reproducción directa
         const VIDEO_URL = 'https://www.dropbox.com/scl/fi/w7uh7swddsbpc2he48huj/video.mp4?rlkey=nam5wmrlt17xonafopyb7f3hc&st=xb8o5l45&dl=1';
 
         let desbloqueado = false;
@@ -339,38 +348,35 @@
 
         function desbloquearVideo() {
             if (desbloqueado) {
-                mostrarMensaje('🌀 El video ya está desbloqueado', true);
+                mostrarMensaje('💖 Ya tienes mi corazón abierto', true);
                 return;
             }
 
             const claveIngresada = inputClave.value.trim();
 
             if (claveIngresada === CLAVE_CORRECTA) {
-                // Asignar la URL del video
                 source.setAttribute('src', VIDEO_URL);
                 video.load();
 
                 videoWrapper.classList.remove('bloqueado');
                 desbloqueado = true;
-                mostrarMensaje('✨ Acceso concedido · bienvenido al núcleo ✨', true);
+                mostrarMensaje('✨ Mi corazón está abierto para ti ✨', true);
                 inputClave.value = '';
 
-                // Efecto visual
                 videoWrapper.style.transition = 'box-shadow 0.5s';
-                videoWrapper.style.boxShadow = '0 0 40px rgba(150, 100, 255, 0.6), 0 0 80px rgba(80, 40, 200, 0.4)';
+                videoWrapper.style.boxShadow = '0 0 50px rgba(255, 45, 120, 0.6), 0 0 100px rgba(160, 32, 240, 0.4)';
                 setTimeout(() => {
                     videoWrapper.style.boxShadow = '';
-                }, 1200);
+                }, 1500);
 
-                // Intentar reproducir automáticamente
                 setTimeout(() => {
                     video.play().catch(() => {
-                        mostrarMensaje('▶️ Presiona play para ver el video', true);
+                        mostrarMensage('▶️ Presiona play y déjate llevar por el amor', true);
                     });
                 }, 300);
 
             } else {
-                mostrarMensaje('❌ Clave incorrecta · acceso denegado', false);
+                mostrarMensaje('💔 Clave incorrecta · mi corazón no se abre', false);
                 inputClave.value = '';
                 inputClave.focus();
                 inputClave.style.transition = 'transform 0.1s';
@@ -400,7 +406,7 @@
 
         video.addEventListener('click', function() {
             if (!desbloqueado) {
-                mostrarMensaje('🔒 Video bloqueado · introduce la clave', false);
+                mostrarMensaje('💕 Mi corazón está cerrado · necesito tu clave', false);
                 inputClave.focus();
             }
         });
@@ -409,7 +415,7 @@
             if (!desbloqueado) {
                 e.preventDefault();
                 video.pause();
-                mostrarMensaje('⛔ Debes desbloquear el video primero', false);
+                mostrarMensaje('💔 No puedo abrir mi corazón sin tu clave', false);
                 inputClave.focus();
             }
         }, { passive: false });
@@ -417,14 +423,14 @@
         video.addEventListener('error', function(e) {
             if (desbloqueado) {
                 console.error('Error al cargar el video:', e);
-                mostrarMensaje('⚠️ Error al cargar el video. Verifica que el archivo sea accesible.', false);
+                mostrarMensaje('⚠️ Mi mensaje de amor no llega · verifica el enlace', false);
             }
         });
 
         function init() {
             videoWrapper.classList.add('bloqueado');
             desbloqueado = false;
-            mostrarMensaje('🔒 ingresa la clave para acceder al video', false);
+            mostrarMensaje('💕 ingresa la clave para ver mi mensaje de amor', false);
             source.setAttribute('src', '');
         }
 
